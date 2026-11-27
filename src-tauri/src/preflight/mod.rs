@@ -292,12 +292,18 @@ pub async fn refresh(app: &AppHandle, only: Option<&[String]>) -> Vec<Status> {
 }
 
 /// Probe every server, every Settings ▸ Checks ▸ Reachability minutes (and
-/// right away when that changes).
+/// right away when that or the background switch changes). With "Check
+/// servers in the background" off it probes nothing by itself: opening a
+/// server or Check now still does.
 pub fn start_poller(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
         loop {
-            refresh(&app, None).await;
             let state = app.state::<AppState>();
+            if !state.watch.settings().enabled {
+                state.watch.reach_changed.notified().await;
+                continue;
+            }
+            refresh(&app, None).await;
             let every = Duration::from_secs(u64::from(state.watch.settings().reach_mins) * 60);
             tokio::select! {
                 _ = tokio::time::sleep(every) => {}

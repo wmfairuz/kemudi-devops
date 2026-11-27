@@ -1369,7 +1369,7 @@ pub async fn watch_settings_set(app: AppHandle, settings: Settings) -> AppResult
     state.watch.write("watch-settings.json", &settings)?;
     let reach = {
         let mut cur = state.watch.settings.lock().unwrap_or_else(|e| e.into_inner());
-        let changed = cur.reach_mins != settings.reach_mins;
+        let changed = cur.reach_mins != settings.reach_mins || cur.enabled != settings.enabled;
         *cur = settings.clone();
         changed
     };

@@ -15,11 +15,17 @@ pub async fn status_get(state: State<'_, AppState>) -> AppResult<Vec<Status>> {
 }
 
 /// Probe now (all servers, or just `server_ids`) and return the results.
+/// All servers (the window coming to the front) only with background checks
+/// on: off, nothing connects to a server unless you ask for that one.
 #[tauri::command]
 pub async fn status_refresh(
     app: AppHandle,
     server_ids: Option<Vec<String>>,
 ) -> AppResult<Vec<Status>> {
+    let state: State<'_, AppState> = tauri::Manager::state(&app);
+    if server_ids.is_none() && !state.watch.settings().enabled {
+        return Ok(state.status.all());
+    }
     Ok(super::refresh(&app, server_ids.as_deref()).await)
 }
 

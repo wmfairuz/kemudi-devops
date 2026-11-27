@@ -113,7 +113,7 @@ export function ChecksSettings() {
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-[640px] flex-col gap-3 px-6 py-5">
-          {check({ k: "enabled", label: "Check servers in the background", hint: "Off: only Home's Check all and a server's Check now read anything." })}
+          {check({ k: "enabled", label: "Check servers in the background", hint: "Off: nothing connects to a server by itself, not even the reachability probe. Only Check all, a server's Check now and what you open do." })}
           {check({ k: "notify", label: "Notify when something becomes urgent", hint: "One macOS notification per problem; again only if it comes back after being fixed." })}
           {check({ k: "aws", label: "Check AWS Auto Scaling groups too", hint: "Each check finds an instance through AWS (Session Manager), so it also calls AWS." })}
 

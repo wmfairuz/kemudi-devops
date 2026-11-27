@@ -157,6 +157,13 @@ hot-reloads on save; if a save breaks it, Kemudi keeps the last good config
   AWS groups on or off, and the notification (one per problem, when it
   turns urgent) are all set there. Settings are kept in
   `watch-settings.json`. A test copy (`KEMUDI_QUIET`) checks only when asked.
+  **Check servers in the background** off stops everything that connects
+  by itself: these checks, the reachability probe (every 5 minutes, a TCP
+  connect to the server or its first jump host) and the probe of every
+  server when Kemudi's window comes to the front. What you start still
+  connects: Check all, a server's Check now, opening a server, running an
+  action. Worth turning off behind a shared jump host: each check is an ssh
+  login there, and the probes count against its sshd `MaxStartups`.
 - **Security check** (a server's tab ▸ **Security**, its menu, or ⌘K
   *Security check: …* / *Security check all servers*): runs your secops
   skill's read-only `secops-check.sh` on the server: miners, backdoors, web
